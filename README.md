@@ -40,7 +40,9 @@ export ANDROID_NDK_HOME=/path/to/ndk   # r28+
 # → dist/tor/libtor-arm64-v8a.so  dist/tor/libtor-x86_64.so
 ```
 
-- Pins: see `versions.properties` (OpenSSL, zlib, Gedsh tor `prod-0.4.9`, …).
+- Pins: see `versions.properties` (OpenSSL **3.6.3**, zlib **v1.3.2**, zstd **v1.5.7**,
+  xz **v5.8.3**, Gedsh tor `prod-0.4.9` / upstream `tor-0.4.9.11`, …).
+  OpenSSL **3.6.4** is **Watch** until upstream tags (CVE-2026-14456 QUIC-server N/A for Tor client).
 - **arm64** defaults to `ENABLE_MTE=1` (`-fsanitize=memtag`) for GrapheneOS / OnionVPN
   `android:memtagMode="async"`. Disable with `ENABLE_MTE=0`.
 - 16 KB page size: `-Wl,-z,max-page-size=16384` on 64-bit ABIs.

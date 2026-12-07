@@ -54,6 +54,8 @@ jobs:
           lyre = gl_tag("tpo/anti-censorship/pluggable-transports/lyrebird", r"^lyrebird-")
           openssl = gh_tag("openssl/openssl", "openssl-3.")
           zlib = gh_tag("madler/zlib", "v1.")
+          zstd = gh_tag("facebook/zstd", "v1.")
+          xz = gh_tag("tukaani-project/xz", "v5.")
           conj = get(
               "https://gitlab.torproject.org/api/v4/projects/"
               "tpo%2Fanti-censorship%2Fpluggable-transports%2Fconjure"
@@ -65,6 +67,8 @@ jobs:
               f"lyrebird={lyre}",
               f"openssl={openssl}",
               f"zlib={zlib}",
+              f"zstd={zstd}",
+              f"xz={xz}",
               f"conjure={conj}",
           ]
           print("\n".join(lines))
@@ -92,6 +96,8 @@ jobs:
           bump lyrebird.ref "${{ steps.tags.outputs.lyrebird }}"
           bump openssl.ref "${{ steps.tags.outputs.openssl }}"
           bump zlib.ref "${{ steps.tags.outputs.zlib }}"
+          bump zstd.ref "${{ steps.tags.outputs.zstd }}"
+          bump xz.ref "${{ steps.tags.outputs.xz }}"
           bump conjure.ref "${{ steps.tags.outputs.conjure }}"
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
@@ -111,5 +117,6 @@ jobs:
           if ! gh pr list --head "$BRANCH" --json number -q '.[0].number' | grep -q '[0-9]'; then
             gh pr create \
               --title "build(deps): bump upstream pins" \
-              --body "Automated pin refresh from GitLab/GitHub. After merge, rebuild Tor+PTs release for OnionVPN."
+              --body "Automated pin refresh from GitLab/GitHub. After merge, rebuild Tor+PTs release for OnionVPN." \
+              || echo "WARNING: Could not create PR (GitHub Actions may not have PR creation permission). Branch $BRANCH was pushed."
           fi
