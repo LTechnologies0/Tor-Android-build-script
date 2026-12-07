@@ -17,3 +17,4 @@ android-ndk*/
 /external/bin/
 /external/*-build-stamp
 /external/*-clean
+/external/share/
